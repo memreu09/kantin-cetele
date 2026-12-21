@@ -1,6 +1,6 @@
 {
-  "version": "2026.11.20.2",
-  "updatedAt": "2026-11-20",
+  "version": "2026.12.21.1",
+  "updatedAt": "2026-12-21",
   "currency": "₺",
   "categories": [
     {
@@ -50,25 +50,25 @@
     {
       "id": "tava_01",
       "name": "Sade Menemen",
-      "price": 95,
+      "price": 105,
       "categoryId": "tava"
     },
     {
       "id": "tava_02",
       "name": "Kaşarlı Menemen",
-      "price": 115,
+      "price": 125,
       "categoryId": "tava"
     },
     {
       "id": "tava_03",
       "name": "Sucuklu Menemen",
-      "price": 115,
+      "price": 125,
       "categoryId": "tava"
     },
     {
       "id": "tava_04",
       "name": "Karışık Menemen",
-      "price": 130,
+      "price": 140,
       "categoryId": "tava"
     },
     {
@@ -314,37 +314,37 @@
     {
       "id": "sicak_03",
       "name": "Demleme Ihlamur",
-      "price": 15,
+      "price": 20,
       "categoryId": "sicak"
     },
     {
       "id": "sicak_04",
       "name": "Ihlamur",
-      "price": 12,
+      "price": 15,
       "categoryId": "sicak"
     },
     {
       "id": "sicak_05",
       "name": "Ballı Zenc. Ihlamur",
-      "price": 12,
+      "price": 15,
       "categoryId": "sicak"
     },
     {
       "id": "sicak_06",
       "name": "Kırmızı Meyveler",
-      "price": 12,
+      "price": 15,
       "categoryId": "sicak"
     },
     {
       "id": "sicak_07",
       "name": "Nane Limon",
-      "price": 12,
+      "price": 15,
       "categoryId": "sicak"
     },
     {
       "id": "sicak_08",
       "name": "Papatya, Adaçayı",
-      "price": 12,
+      "price": 15,
       "categoryId": "sicak"
     },
     {
@@ -452,19 +452,19 @@
     {
       "id": "p_jtifg41gq1",
       "name": "Ayran (Büyük)",
-      "price": 25,
+      "price": 28,
       "categoryId": "soguk"
     },
     {
       "id": "p_oc31jt1spz",
-      "name": "Meyve Suyu",
-      "price": 20,
+      "name": "Dimes Kutu",
+      "price": 23,
       "categoryId": "soguk"
     },
     {
       "id": "p_otjmxt21b1",
       "name": "Süt",
-      "price": 16,
+      "price": 18,
       "categoryId": "soguk"
     },
     {
@@ -916,6 +916,12 @@
       "name": "Ülker Piko",
       "price": 13,
       "categoryId": "atistirmalik"
+    },
+    {
+      "id": "p_2g1nvbp3pr",
+      "name": "Kefir",
+      "price": 40,
+      "categoryId": "soguk"
     }
   ]
 }
