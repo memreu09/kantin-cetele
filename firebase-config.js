@@ -16,5 +16,5 @@ export const FIREBASE_CONFIG = {
 // Bu e-postalarla giriş yapan kişi menü/fiyat değiştirdiğinde herkeste anında güncellenir.
 // ÖNEMLİ: Aynı e-postayı Firebase Console > Firestore > Rules kısmına da yazmalısın.
 export const ADMIN_EMAILS = [
-  "seninmailin@gmail.com"
+  "mehmetemreu001@gmail.com"
 ];
