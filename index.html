@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta id="metaThemeColor" name="theme-color" content="#1f1c19" />
+  <meta name="color-scheme" content="light dark" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Kantin" />
@@ -11,26 +12,132 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <!-- Instant theme bootstrap before first paint to avoid white flash in dark mode -->
+  <script>
+    (function(){
+      try {
+        var pref = localStorage.getItem('kantin_theme') || 'auto';
+        var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var resolved = pref === 'auto' ? (sysDark ? 'dark' : 'light') : pref;
+        document.documentElement.setAttribute('data-theme', resolved);
+        document.documentElement.setAttribute('data-theme-pref', pref);
+        var meta = document.getElementById('metaThemeColor');
+        if (meta) meta.setAttribute('content', resolved === 'dark' ? '#161412' : '#25211d');
+      } catch (e) {}
+    })();
+  </script>
   <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
+    /* =====================================================================
+       WARM LEDGER & CAFÉ PALETTE — LOW EYE STRAIN (LIGHT + AUTO/DARK MODE)
+       ===================================================================== */
     :root {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --line: #e2e8f0;
-      --header: #0f172a;
-      --emerald: #10b981;
-      --emerald-dk: #059669;
-      --amber: #f59e0b;
-      --rose: #ef4444;
-      --sky: #0ea5e9;
-      --violet: #8b5cf6;
-      --orange: #f97316;
+      --bg: #f4f1ea;
+      --surface: #fcfaf6;
+      --surface-2: #ede8de;
+      --surface-hover: #e5dfd3;
+      --ink: #24201c;
+      --ink-soft: #4a433c;
+      --muted: #766e64;
+      --line: #e2dcd0;
+      --line-soft: #ece6db;
+
+      --header: #25211d;
+      --header-ink: #f6f2eb;
+      --header-muted: #b5aba0;
+      --header-border: rgba(255,255,255,.08);
+
+      --accent: #317a61;       /* Calm sage / tea-leaf green */
+      --accent-dk: #26634e;
+      --accent-soft: #e4f0eb;
+      --accent-border: #bad7cc;
+      --accent-ink: #1e5744;
+
+      --warm: #c78332;         /* Warm honey / toast amber */
+      --warm-soft: #f9eedc;
+      --danger: #bf4b45;       /* Soft terracotta red */
+      --danger-soft: #fae8e6;
+      --danger-ink: #96342f;
+      --info-bg: #e9eff7;
+      --info-border: #c5d6ec;
+      --info-ink: #2a4d78;
+
+      --seg-bg: #e5dfd4;
+      --chip-active-bg: #292420;
+      --chip-active-ink: #faf7f2;
+      --bar-track: #e8e2d6;
+      --shadow-card: 0 1px 2px rgba(36,32,28,.04);
+      --shadow-drop: 0 14px 32px rgba(36,32,28,.14);
+      --gate-bg: linear-gradient(160deg, #25211d 0%, #332d27 100%);
+      --toast-bg: #25211d;
+      --toast-ink: #faf7f2;
+
+      /* Category Icon Tints (Light) */
+      --c-amber-bg: #f6ebd4;   --c-amber-fg: #9a6016;
+      --c-orange-bg: #f8e5d6;  --c-orange-fg: #a84d1c;
+      --c-rose-bg: #f7e1e1;    --c-rose-fg: #a6383e;
+      --c-emerald-bg: #dfefe8; --c-emerald-fg: #22664e;
+      --c-sky-bg: #dfecf5;     --c-sky-fg: #225e85;
+      --c-violet-bg: #eae4f5;  --c-violet-fg: #5e4494;
+      --c-teal-bg: #ddf0ee;    --c-teal-fg: #1d6963;
+      --c-slate-bg: #e7e3dc;   --c-slate-fg: #524b43;
+
       --sat: env(safe-area-inset-top, 0px);
       --sab: env(safe-area-inset-bottom, 0px);
     }
+
+    :root[data-theme="dark"] {
+      --bg: #131210;
+      --surface: #1d1b18;
+      --surface-2: #26231f;
+      --surface-hover: #2f2b26;
+      --ink: #eae4da;
+      --ink-soft: #c7bfb3;
+      --muted: #9b9286;
+      --line: #2e2a25;
+      --line-soft: #25221e;
+
+      --header: #161412;
+      --header-ink: #efeae1;
+      --header-muted: #9a9186;
+      --header-border: #282420;
+
+      --accent: #4fa384;       /* Muted soft sage on dark — zero glare */
+      --accent-dk: #62b898;
+      --accent-soft: rgba(79,163,132,.15);
+      --accent-border: rgba(79,163,132,.34);
+      --accent-ink: #8fd4b9;
+
+      --warm: #d99b4e;
+      --warm-soft: rgba(217,155,78,.16);
+      --danger: #d96b64;
+      --danger-soft: rgba(217,107,100,.16);
+      --danger-ink: #f2a49f;
+      --info-bg: rgba(96,148,204,.14);
+      --info-border: rgba(96,148,204,.32);
+      --info-ink: #a8c9eb;
+
+      --seg-bg: #26231f;
+      --chip-active-bg: #eae4da;
+      --chip-active-ink: #1a1816;
+      --bar-track: #2a2722;
+      --shadow-card: none;
+      --shadow-drop: 0 18px 40px rgba(0,0,0,.55);
+      --gate-bg: linear-gradient(160deg, #11100e 0%, #1c1a17 100%);
+      --toast-bg: #2c2823;
+      --toast-ink: #f2ede4;
+
+      /* Category Icon Tints (Dark — gentle low-glare) */
+      --c-amber-bg: rgba(217,155,78,.16);   --c-amber-fg: #e2b06b;
+      --c-orange-bg: rgba(217,120,72,.16);  --c-orange-fg: #e29568;
+      --c-rose-bg: rgba(214,102,107,.16);   --c-rose-fg: #e28b90;
+      --c-emerald-bg: rgba(79,163,132,.16); --c-emerald-fg: #7bc7ab;
+      --c-sky-bg: rgba(94,162,209,.16);     --c-sky-fg: #8bc2e6;
+      --c-violet-bg: rgba(154,126,214,.16); --c-violet-fg: #bba6e8;
+      --c-teal-bg: rgba(77,171,162,.16);    --c-teal-fg: #7dcbc3;
+      --c-slate-bg: rgba(155,146,134,.16);  --c-slate-fg: #b8b0a5;
+    }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0;
@@ -45,11 +152,26 @@
     button, input, select, textarea { font: inherit; color: inherit; }
     button { border: 0; background: none; cursor: pointer; padding: 0; }
 
+    /* Splash Loader (prevents login flash for already-signed-in users) */
+    .splash {
+      position: fixed; inset: 0; z-index: 200;
+      background: var(--bg);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+      transition: opacity .2s ease;
+    }
+    .splash.hide { opacity: 0; pointer-events: none; }
+    .spinner {
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 2.5px solid var(--line); border-top-color: var(--accent);
+      animation: spin .75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
     /* Auth / Setup Gate */
     .gate {
       position: fixed; inset: 0; z-index: 150;
-      background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
-      color: #f8fafc;
+      background: var(--gate-bg);
+      color: var(--header-ink);
       display: none; flex-direction: column; align-items: center; justify-content: center;
       padding: calc(20px + var(--sat)) 18px calc(20px + var(--sab));
       overflow-y: auto;
@@ -57,38 +179,45 @@
     .gate.open { display: flex; }
     .gate-card {
       width: 100%; max-width: 390px;
-      background: #fff; color: var(--ink);
+      background: var(--surface); color: var(--ink);
+      border: 1px solid var(--line);
       border-radius: 20px; padding: 22px 20px;
       box-shadow: 0 24px 60px rgba(0,0,0,.35);
-      display: flex; flex-direction: column; gap: 13px;
+      display: flex; flex-direction: column; gap: 12px;
     }
-    .gate-logo {
-      display: flex; align-items: center; gap: 10px;
-    }
+    .gate-logo { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .gate-logo-left { display: flex; align-items: center; gap: 10px; }
     .gate-logo-ico {
       width: 40px; height: 40px; border-radius: 12px;
-      background: linear-gradient(135deg, var(--emerald), #0d9488);
+      background: linear-gradient(135deg, var(--accent), var(--accent-dk));
       display: grid; place-items: center; flex-shrink: 0;
     }
     .gate-title { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
     .gate-sub { font-size: 12.5px; color: var(--muted); }
-    .auth-err {
-      background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c;
+    .auth-msg {
       border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 600;
-      display: none;
+      display: none; line-height: 1.45;
     }
-    .auth-err.show { display: block; }
+    .auth-msg.show { display: block; }
+    .auth-msg.err { background: var(--danger-soft); border: 1px solid rgba(191,75,69,.32); color: var(--danger-ink); }
+    .auth-msg.ok { background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent-ink); }
+
+    .forgot-link {
+      align-self: flex-end; font-size: 12px; font-weight: 600;
+      color: var(--accent); padding: 2px 2px; margin-top: -4px;
+    }
+    .forgot-link:active { opacity: .7; }
     .divider {
-      display: flex; align-items: center; gap: 10px; color: #94a3b8; font-size: 11.5px; font-weight: 600;
+      display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 11.5px; font-weight: 600;
     }
     .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--line); }
     .google-btn {
       width: 100%; height: 44px; border-radius: 11px;
-      border: 1.5px solid var(--line); background: #fff;
+      border: 1.5px solid var(--line); background: var(--surface-2); color: var(--ink);
       font-weight: 700; font-size: 13.5px;
       display: inline-flex; align-items: center; justify-content: center; gap: 9px;
     }
-    .google-btn:active { background: #f8fafc; }
+    .google-btn:active { background: var(--surface-hover); }
 
     /* App Shell */
     .app {
@@ -96,77 +225,91 @@
       width: 100%; height: 100dvh;
       max-width: 560px; margin: 0 auto;
       background: var(--bg);
-      box-shadow: 0 0 40px rgba(15,23,42,.08);
+      box-shadow: 0 0 40px rgba(0,0,0,.1);
       position: relative;
     }
 
     /* Top Header */
     .topbar {
       background: var(--header);
-      color: #f8fafc;
-      padding: calc(10px + var(--sat)) 14px 10px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      color: var(--header-ink);
+      border-bottom: 1px solid var(--header-border);
+      padding: calc(10px + var(--sat)) 12px 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
       flex-shrink: 0;
     }
     .brand { display: flex; align-items: center; gap: 7px; min-width: 0; }
     .brand-dot {
       width: 28px; height: 28px; border-radius: 8px;
-      background: linear-gradient(135deg, var(--emerald), #0d9488);
+      background: linear-gradient(135deg, var(--accent), var(--accent-dk));
       display: grid; place-items: center; flex-shrink: 0;
     }
     .brand-title { font-weight: 700; font-size: 15px; letter-spacing: -.01em; line-height: 1.1; }
     .admin-badge {
       display: none;
-      background: rgba(245,158,11,.22); border: 1px solid rgba(245,158,11,.55);
-      color: #fde68a; border-radius: 6px; padding: 2px 6px;
+      background: rgba(217,155,78,.2); border: 1px solid rgba(217,155,78,.48);
+      color: #f0c98d; border-radius: 6px; padding: 2px 6px;
       font-size: 10px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase;
     }
     .admin-badge.show { display: inline-block; }
 
     .pay-pill {
-      display: flex; align-items: center; gap: 6px;
-      background: rgba(255,255,255,.09);
-      border: 1px solid rgba(255,255,255,.12);
+      display: flex; align-items: center; gap: 5px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.1);
       border-radius: 999px;
-      padding: 4px 9px;
-      font-size: 11px; color: #e2e8f0;
+      padding: 4px 8px;
+      font-size: 11px; color: var(--header-ink);
       white-space: nowrap;
     }
     .pay-pill.today {
-      background: rgba(245,158,11,.22);
-      border-color: rgba(245,158,11,.55);
-      color: #fde68a; font-weight: 600;
+      background: rgba(217,155,78,.22);
+      border-color: rgba(217,155,78,.5);
+      color: #f5d29c; font-weight: 600;
     }
     .pay-bar {
-      width: 28px; height: 4px; border-radius: 4px;
-      background: rgba(255,255,255,.18); overflow: hidden;
+      width: 24px; height: 4px; border-radius: 4px;
+      background: rgba(255,255,255,.16); overflow: hidden;
     }
-    .pay-bar > i { display: block; height: 100%; background: var(--emerald); border-radius: 4px; }
-    .pay-pill.today .pay-bar > i { background: var(--amber); }
+    .pay-bar > i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+    .pay-pill.today .pay-bar > i { background: var(--warm); }
+
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .theme-btn {
+      width: 30px; height: 30px; border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      color: var(--header-ink);
+      display: grid; place-items: center;
+    }
+    .theme-btn:active { transform: scale(.94); }
+    .gate .theme-btn {
+      background: var(--surface-2); border-color: var(--line); color: var(--ink);
+    }
 
     .cloud-btn {
       display: inline-flex; align-items: center; gap: 5px;
-      background: rgba(16,185,129,.16);
-      border: 1px solid rgba(16,185,129,.35);
-      color: #a7f3d0;
+      background: rgba(79,163,132,.18);
+      border: 1px solid rgba(79,163,132,.36);
+      color: #a9dec9;
       border-radius: 999px;
       padding: 5px 9px;
       font-size: 11.5px; font-weight: 600;
       flex-shrink: 0;
     }
     .cloud-btn.offline {
-      background: rgba(245,158,11,.18);
-      border-color: rgba(245,158,11,.45);
-      color: #fde68a;
+      background: rgba(217,155,78,.18);
+      border-color: rgba(217,155,78,.42);
+      color: #f0c98d;
     }
     .cloud-btn.err {
-      background: rgba(239,68,68,.2);
-      border-color: rgba(239,68,68,.5);
-      color: #fecaca;
+      background: rgba(217,107,100,.2);
+      border-color: rgba(217,107,100,.48);
+      color: #f5b3ae;
     }
-    .cloud-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); }
-    .cloud-btn.offline .cloud-dot { background: var(--amber); }
-    .cloud-btn.err .cloud-dot { background: var(--rose); }
+    .cloud-dot { width: 6px; height: 6px; border-radius: 50%; background: #5ec29d; }
+    .cloud-btn.offline .cloud-dot { background: var(--warm); }
+    .cloud-btn.err .cloud-dot { background: var(--danger); }
 
     /* Horizontal Main Viewport */
     .viewport { flex: 1; min-height: 0; overflow: hidden; position: relative; }
@@ -190,11 +333,12 @@
       border-radius: 12px; padding: 0 10px; height: 44px;
       transition: border-color .15s;
     }
-    .search-box:focus-within { border-color: var(--emerald); }
+    .search-box:focus-within { border-color: var(--accent); }
     .search-box input {
       flex: 1; border: 0; outline: 0; background: transparent;
-      font-size: 14.5px; padding: 0 6px; min-width: 0;
+      font-size: 14.5px; padding: 0 6px; min-width: 0; color: var(--ink);
     }
+    .search-box input::placeholder { color: var(--muted); }
     .icon-btn {
       width: 44px; height: 44px; border-radius: 12px;
       background: var(--surface); border: 1.5px solid var(--line);
@@ -208,35 +352,64 @@
     .suggest-box {
       position: absolute; left: 0; right: 0; top: 48px;
       background: var(--surface); border: 1px solid var(--line);
-      border-radius: 14px; box-shadow: 0 14px 32px rgba(15,23,42,.14);
+      border-radius: 14px; box-shadow: var(--shadow-drop);
       max-height: 270px; overflow-y: auto; display: none; z-index: 40;
     }
     .suggest-box.open { display: block; }
     .suggest-item {
       display: flex; align-items: center; gap: 10px;
       padding: 10px 12px; width: 100%; text-align: left;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid var(--line-soft);
     }
     .suggest-item:last-child { border-bottom: 0; }
-    .suggest-item.active, .suggest-item:active { background: #ecfdf5; }
+    .suggest-item.active, .suggest-item:active { background: var(--accent-soft); }
     .suggest-name { flex: 1; font-weight: 600; font-size: 13.5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .suggest-sub { font-size: 11px; color: var(--muted); font-weight: 400; display: block; }
-    .suggest-price { font-weight: 700; color: var(--emerald-dk); white-space: nowrap; }
+    .suggest-price { font-weight: 700; color: var(--accent); white-space: nowrap; }
     .qty-badge {
-      background: #0f172a; color: #fff; font-size: 11px; font-weight: 700;
-      padding: 2px 6px; border-radius: 6px; margin-right: 4px;
+      background: var(--chip-active-bg); color: var(--chip-active-ink);
+      font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 6px; margin-right: 4px;
     }
 
     /* Segmented Controls & Mini Bars */
     .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; }
-    .seg { display: inline-flex; background: #e2e8f0; border-radius: 10px; padding: 3px; gap: 2px; }
+    .seg { display: inline-flex; background: var(--seg-bg); border-radius: 10px; padding: 3px; gap: 2px; }
     .seg button { padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 600; color: var(--muted); }
-    .seg button.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    .seg button.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.09); }
     .pill-muted {
       font-size: 11.5px; font-weight: 600; color: var(--muted);
       background: var(--surface); border: 1px solid var(--line);
       padding: 4px 9px; border-radius: 999px;
     }
+    .pill-muted.on {
+      background: var(--chip-active-bg); color: var(--chip-active-ink); border-color: var(--chip-active-bg);
+    }
+    .week-pills { display: inline-flex; align-items: center; gap: 6px; }
+    .bal-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11.5px; font-weight: 700;
+      padding: 4px 9px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--line); color: var(--ink-soft);
+    }
+    .bal-pill:active { transform: scale(.96); }
+    .bal-pill.pos { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-ink); }
+    .bal-pill.neg { background: var(--danger-soft); border-color: rgba(191,75,69,.32); color: var(--danger-ink); }
+    .total-sub { font-size: 11px; color: var(--header-muted); margin-top: 2px; line-height: 1.25; }
+    .total-val.credit { color: #8fd4b9; }
+    .bal-entry {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--line);
+    }
+    .bal-amt { font-weight: 800; font-size: 13.5px; white-space: nowrap; }
+    .bal-amt.pos { color: var(--accent); }
+    .bal-amt.neg { color: var(--danger); }
+    .carry-box {
+      border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 600;
+      background: var(--surface-2); border: 1px solid var(--line); color: var(--muted);
+    }
+    .carry-box.pos { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-ink); }
+    .carry-box.neg { background: var(--danger-soft); border-color: rgba(191,75,69,.32); color: var(--danger-ink); }
 
     /* Scrollable List */
     .scroll-list {
@@ -244,27 +417,30 @@
       display: flex; flex-direction: column; gap: 6px; padding-right: 2px;
     }
     .scroll-list::-webkit-scrollbar { width: 4px; }
-    .scroll-list::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    .scroll-list::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
 
     .item-card {
       background: var(--surface); border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
       border-radius: 12px; padding: 9px 10px;
       display: flex; align-items: center; gap: 10px; flex-shrink: 0;
     }
+    .item-card.dashed { background: var(--surface-2); border-style: dashed; }
     .cat-ico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0; }
-    .c-amber { background: #fef3c7; color: #b45309; }
-    .c-orange { background: #ffedd5; color: #c2410c; }
-    .c-rose { background: #ffe4e6; color: #be123c; }
-    .c-emerald { background: #d1fae5; color: #047857; }
-    .c-sky { background: #e0f2fe; color: #0369a1; }
-    .c-violet { background: #ede9fe; color: #6d28d9; }
-    .c-slate { background: #e2e8f0; color: #334155; }
-    .c-teal { background: #ccfbf1; color: #0f766e; }
+    .c-amber   { background: var(--c-amber-bg);   color: var(--c-amber-fg); }
+    .c-orange  { background: var(--c-orange-bg);  color: var(--c-orange-fg); }
+    .c-rose    { background: var(--c-rose-bg);    color: var(--c-rose-fg); }
+    .c-emerald { background: var(--c-emerald-bg); color: var(--c-emerald-fg); }
+    .c-sky     { background: var(--c-sky-bg);     color: var(--c-sky-fg); }
+    .c-violet  { background: var(--c-violet-bg);  color: var(--c-violet-fg); }
+    .c-teal    { background: var(--c-teal-bg);    color: var(--c-teal-fg); }
+    .c-slate   { background: var(--c-slate-bg);   color: var(--c-slate-fg); }
 
     .item-info { flex: 1; min-width: 0; }
     .item-title { font-weight: 600; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .item-meta { font-size: 11.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; margin-top: 1px; }
     .item-total { font-weight: 700; font-size: 14px; min-width: 54px; text-align: right; }
+    .price-accent { color: var(--accent); }
 
     .stepper {
       display: inline-flex; align-items: center; gap: 4px;
@@ -274,32 +450,35 @@
       width: 26px; height: 26px; border-radius: 7px; font-weight: 700; font-size: 15px;
       display: grid; place-items: center; color: var(--ink);
     }
-    .stepper button:active { background: #e2e8f0; }
+    .stepper button:active { background: var(--surface-hover); }
     .stepper span { min-width: 20px; text-align: center; font-weight: 700; font-size: 13px; }
     .del-btn { width: 28px; height: 28px; border-radius: 8px; color: var(--muted); display: grid; place-items: center; }
-    .del-btn:active { background: #fee2e2; color: var(--rose); }
+    .del-btn:active { background: var(--danger-soft); color: var(--danger); }
 
     .empty {
       flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
       color: var(--muted); text-align: center; gap: 8px; padding: 20px;
     }
     .empty svg { opacity: .45; }
+    .empty-title { font-weight: 700; color: var(--ink-soft); }
+    .empty-sub { font-size: 12px; color: var(--muted); }
 
     /* Weekly Total Bar */
     .total-bar {
-      background: var(--header); color: #fff;
+      background: var(--header); color: var(--header-ink);
+      border: 1px solid var(--header-border);
       border-radius: 14px; padding: 11px 13px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
     }
-    .total-lbl { font-size: 11px; color: #94a3b8; font-weight: 500; }
+    .total-lbl { font-size: 11px; color: var(--header-muted); font-weight: 500; }
     .total-val { font-size: 21px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
     .total-actions { display: flex; align-items: center; gap: 7px; }
     .wa-btn {
       width: 40px; height: 40px; border-radius: 11px;
-      background: rgba(255,255,255,.12); color: #a7f3d0; display: grid; place-items: center;
+      background: rgba(255,255,255,.1); color: #a9dec9; display: grid; place-items: center;
     }
     .pay-btn {
-      background: var(--emerald); color: #fff; font-weight: 700; font-size: 13px;
+      background: var(--accent); color: #fff; font-weight: 700; font-size: 13px;
       padding: 0 14px; height: 40px; border-radius: 11px;
       display: inline-flex; align-items: center; gap: 6px;
     }
@@ -328,7 +507,7 @@
     .c-title { font-weight: 700; font-size: 14px; }
     .c-body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
     .dots-row { display: flex; align-items: center; justify-content: center; gap: 10px; flex-shrink: 0; }
-    .dot-btn { width: 8px; height: 8px; border-radius: 99px; background: #cbd5e1; transition: all .2s; }
+    .dot-btn { width: 8px; height: 8px; border-radius: 99px; background: var(--line); transition: all .2s; }
     .dot-btn.active { width: 22px; background: var(--ink); }
     .arrow-mini {
       width: 26px; height: 26px; border-radius: 8px;
@@ -338,17 +517,20 @@
 
     .bar-row { display: flex; flex-direction: column; gap: 4px; }
     .bar-top { display: flex; align-items: center; gap: 7px; font-size: 13px; }
+    .bar-rank { font-weight: 800; color: var(--muted); width: 16px; }
     .bar-name { flex: 1; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .bar-val { font-weight: 700; font-size: 12.5px; color: var(--ink); white-space: nowrap; }
-    .bar-track { height: 6px; background: #f1f5f9; border-radius: 99px; overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 99px; background: var(--emerald); }
+    .bar-track { height: 6px; background: var(--bar-track); border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; background: var(--accent); }
 
     .week-row {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       padding: 9px 10px; border-radius: 11px;
       background: var(--surface-2); border: 1px solid var(--line); width: 100%; text-align: left;
     }
-    .week-row:active { background: #e2e8f0; }
+    .week-row:active { background: var(--surface-hover); }
+    .week-sub { font-size: 11.5px; color: var(--muted); }
+    .week-amt { font-weight: 800; font-size: 14.5px; color: var(--accent); }
 
     /* Menu Panel */
     .chips { display: flex; gap: 6px; overflow-x: auto; flex-shrink: 0; scrollbar-width: none; padding-bottom: 2px; }
@@ -360,7 +542,7 @@
       font-size: 12px; font-weight: 600; color: var(--muted);
       white-space: nowrap; flex-shrink: 0;
     }
-    .chip.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .chip.active { background: var(--chip-active-bg); border-color: var(--chip-active-bg); color: var(--chip-active-ink); }
 
     .tool-strip { display: flex; gap: 6px; overflow-x: auto; flex-shrink: 0; scrollbar-width: none; }
     .tool-strip::-webkit-scrollbar { display: none; }
@@ -368,17 +550,17 @@
       display: inline-flex; align-items: center; gap: 5px;
       padding: 7px 10px; border-radius: 10px;
       background: var(--surface); border: 1px solid var(--line);
-      font-size: 12px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+      font-size: 12px; font-weight: 600; white-space: nowrap; flex-shrink: 0; color: var(--ink);
     }
-    .t-btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .t-btn.accent { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+    .t-btn.primary { background: var(--chip-active-bg); color: var(--chip-active-ink); border-color: var(--chip-active-bg); }
+    .t-btn.accent { background: var(--accent-soft); color: var(--accent-ink); border-color: var(--accent-border); }
 
     .role-banner {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46;
+      background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent-ink);
       border-radius: 11px; padding: 7px 10px; font-size: 11.5px; font-weight: 600; flex-shrink: 0;
     }
-    .role-banner.user { background: #f8fafc; border-color: var(--line); color: var(--muted); }
+    .role-banner.user { background: var(--surface); border-color: var(--line); color: var(--muted); }
 
     /* Bottom Navigation */
     .nav {
@@ -390,21 +572,22 @@
       display: flex; flex-direction: column; align-items: center; gap: 3px;
       padding: 6px 4px; border-radius: 11px; font-size: 11px; font-weight: 600; color: var(--muted);
     }
-    .nav button.active { color: var(--ink); background: #f1f5f9; }
-    .nav button.active svg { color: var(--emerald-dk); }
+    .nav button.active { color: var(--ink); background: var(--surface-2); }
+    .nav button.active svg { color: var(--accent); }
 
     /* Modal / Bottom Sheet */
     .backdrop {
-      position: fixed; inset: 0; background: rgba(15,23,42,.52);
+      position: fixed; inset: 0; background: rgba(12,10,8,.58);
       display: none; align-items: flex-end; justify-content: center;
       z-index: 120; padding: 12px;
     }
     .backdrop.open { display: flex; }
     .sheet {
       width: 100%; max-width: 520px; max-height: 86dvh;
-      background: var(--surface); border-radius: 18px;
+      background: var(--surface); color: var(--ink);
+      border: 1px solid var(--line); border-radius: 18px;
       padding: 16px; display: flex; flex-direction: column; gap: 12px;
-      overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,.25);
+      overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,.35);
     }
     .sheet-head { display: flex; align-items: center; justify-content: space-between; }
     .sheet-title { font-weight: 800; font-size: 16px; }
@@ -412,26 +595,27 @@
     .field label { font-size: 12px; font-weight: 600; color: var(--muted); }
     .field input, .field select, .field textarea {
       border: 1.5px solid var(--line); border-radius: 10px;
-      padding: 9px 11px; outline: 0; background: var(--surface-2);
+      padding: 9px 11px; outline: 0; background: var(--surface-2); color: var(--ink);
     }
-    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--emerald); background: #fff; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); background: var(--surface); }
     .btn-row { display: flex; gap: 8px; }
     .btn {
       flex: 1; height: 42px; border-radius: 11px; font-weight: 700; font-size: 13.5px;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .btn-primary { background: var(--ink); color: #fff; }
-    .btn-emerald { background: var(--emerald); color: #fff; }
-    .btn-soft { background: #f1f5f9; color: var(--ink); }
-    .btn-danger { background: #fee2e2; color: #b91c1c; }
+    .btn:disabled { opacity: .5; cursor: default; }
+    .btn-primary { background: var(--chip-active-bg); color: var(--chip-active-ink); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-soft { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger-ink); }
 
     .icon-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
     .ico-pick {
       border: 1.5px solid var(--line); border-radius: 11px; padding: 9px 4px;
       display: flex; flex-direction: column; align-items: center; gap: 4px;
-      font-size: 10.5px; font-weight: 600; color: var(--muted);
+      font-size: 10.5px; font-weight: 600; color: var(--muted); background: var(--surface-2);
     }
-    .ico-pick.active { border-color: var(--emerald); background: #ecfdf5; color: var(--ink); }
+    .ico-pick.active { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
     .color-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .col-dot { width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent; }
     .col-dot.active { border-color: var(--ink); transform: scale(1.1); }
@@ -441,9 +625,10 @@
       border-radius: 12px; padding: 10px 12px; font-size: 12.5px;
       display: flex; flex-direction: column; gap: 6px;
     }
-    .info-line { display: flex; justify-content: space-between; gap: 8px; }
+    .info-line { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    .info-sep { border-top: 1px solid var(--line); padding-top: 6px; margin-top: 4px; }
     .migrate-banner {
-      background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af;
+      background: var(--info-bg); border: 1px solid var(--info-border); color: var(--info-ink);
       border-radius: 11px; padding: 8px 10px; font-size: 12px;
       display: none; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0;
     }
@@ -453,53 +638,85 @@
     .toast {
       position: fixed; left: 50%; bottom: calc(74px + var(--sab));
       transform: translateX(-50%) translateY(16px);
-      background: #0f172a; color: #fff; padding: 9px 14px; border-radius: 999px;
+      background: var(--toast-bg); color: var(--toast-ink);
+      border: 1px solid var(--header-border);
+      padding: 9px 14px; border-radius: 999px;
       font-size: 12.5px; font-weight: 600; opacity: 0; pointer-events: none; transition: all .22s;
       z-index: 250; white-space: nowrap; max-width: 90vw; overflow: hidden; text-overflow: ellipsis;
-      box-shadow: 0 8px 24px rgba(15,23,42,.25);
+      box-shadow: 0 8px 24px rgba(0,0,0,.28);
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
 
+<!-- INITIAL SPLASH (avoids login flash on return visits) -->
+<div id="splash" class="splash">
+  <div class="spinner"></div>
+</div>
+
 <!-- AUTH / CONFIG GATE -->
-<div id="authGate" class="gate open">
+<div id="authGate" class="gate">
   <div id="gateCard" class="gate-card">
     <div class="gate-logo">
-      <div class="gate-logo-ico">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+      <div class="gate-logo-left">
+        <div class="gate-logo-ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+        </div>
+        <div>
+          <div class="gate-title">Kantin Çetele</div>
+          <div class="gate-sub">Bulut yedekli borç & harcama takibi</div>
+        </div>
       </div>
-      <div>
-        <div class="gate-title">Kantin Çetele</div>
-        <div class="gate-sub">Bulut yedekli borç & harcama takibi</div>
+      <button id="gateThemeBtn" class="theme-btn" type="button" title="Tema değiştir"></button>
+    </div>
+
+    <div id="authMsg" class="auth-msg"></div>
+
+    <!-- Standard Login / Register View -->
+    <div id="authMainForm" style="display:flex;flex-direction:column;gap:11px">
+      <div class="seg" style="width:100%" id="authModeSeg">
+        <button data-am="login" class="active" style="flex:1" type="button">Giriş Yap</button>
+        <button data-am="register" style="flex:1" type="button">Hesap Aç</button>
+      </div>
+
+      <div class="field">
+        <label>E-posta</label>
+        <input id="authEmail" type="email" autocomplete="email" placeholder="ornek@gmail.com" />
+      </div>
+      <div class="field">
+        <label>Şifre (en az 6 karakter)</label>
+        <input id="authPass" type="password" autocomplete="current-password" placeholder="••••••" />
+      </div>
+      <button id="forgotLinkBtn" class="forgot-link" type="button">Şifremi unuttum</button>
+
+      <button id="authSubmitBtn" class="btn btn-accent" type="button" style="flex:none;width:100%">Giriş Yap</button>
+
+      <div class="divider">veya</div>
+
+      <button id="googleSignInBtn" class="google-btn" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.8-5H1.2v3.1C3.2 21.4 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.2C.4 8.2 0 10 0 12s.4 3.8 1.2 5.4l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.5-3.5C18 1.1 15.2 0 12 0 7.3 0 3.2 2.6 1.2 6.6l4 3.1c1-2.9 3.7-4.9 6.8-4.9z"/></svg>
+        <span>Google ile Devam Et</span>
+      </button>
+    </div>
+
+    <!-- Password Reset View -->
+    <div id="resetForm" style="display:none;flex-direction:column;gap:11px">
+      <div style="font-weight:700;font-size:14.5px">Şifre Sıfırlama</div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.45">
+        Kayıtlı e-posta adresini yaz; yeni şifre belirleme bağlantısını hemen gönderelim.
+      </div>
+      <div class="field">
+        <label>E-posta</label>
+        <input id="resetEmail" type="email" autocomplete="email" placeholder="ornek@gmail.com" />
+      </div>
+      <div class="btn-row">
+        <button id="resetBackBtn" class="btn btn-soft" type="button">Geri Dön</button>
+        <button id="resetSendBtn" class="btn btn-accent" type="button">Bağlantı Gönder</button>
       </div>
     </div>
 
-    <div id="authErr" class="auth-err"></div>
-
-    <div class="seg" style="width:100%" id="authModeSeg">
-      <button data-am="login" class="active" style="flex:1" type="button">Giriş Yap</button>
-      <button data-am="register" style="flex:1" type="button">Hesap Aç</button>
-    </div>
-
-    <div class="field">
-      <label>E-posta</label>
-      <input id="authEmail" type="email" autocomplete="email" placeholder="ornek@gmail.com" />
-    </div>
-    <div class="field">
-      <label>Şifre (en az 6 karakter)</label>
-      <input id="authPass" type="password" autocomplete="current-password" placeholder="••••••" />
-    </div>
-    <button id="authSubmitBtn" class="btn btn-emerald" type="button" style="flex:none;width:100%">Giriş Yap</button>
-
-    <div class="divider">veya</div>
-
-    <button id="googleSignInBtn" class="google-btn" type="button">
-      <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.8-5H1.2v3.1C3.2 21.4 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.2C.4 8.2 0 10 0 12s.4 3.8 1.2 5.4l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.5-3.5C18 1.1 15.2 0 12 0 7.3 0 3.2 2.6 1.2 6.6l4 3.1c1-2.9 3.7-4.9 6.8-4.9z"/></svg>
-      <span>Google ile Devam Et</span>
-    </button>
-    <div style="font-size:11.5px;color:#64748b;text-align:center;line-height:1.45">
+    <div style="font-size:11.5px;color:var(--muted);text-align:center;line-height:1.45">
       Borçların ve geçmişin hesabında bulutta saklanır; telefon değişse de silinmez.
     </div>
   </div>
@@ -520,10 +737,13 @@
         <span class="pay-bar"><i id="payBar" style="width:50%"></i></span>
       </div>
     </div>
-    <button id="cloudBtn" class="cloud-btn" type="button">
-      <span class="cloud-dot"></span>
-      <span id="cloudTxt">Bulut</span>
-    </button>
+    <div class="top-actions">
+      <button id="themeToggleBtn" class="theme-btn" type="button" title="Tema: Sistem / Açık / Koyu"></button>
+      <button id="cloudBtn" class="cloud-btn" type="button">
+        <span class="cloud-dot"></span>
+        <span id="cloudTxt">Bulut</span>
+      </button>
+    </div>
   </header>
 
   <!-- HORIZONTAL SWIPE VIEWPORT -->
@@ -539,7 +759,7 @@
 
         <div class="search-row">
           <div class="search-box">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             <input id="searchInput" type="text" autocomplete="off" placeholder="Ürün ekle (örn: 2 cay, kasarli)..." />
             <button id="clearSearch" class="clear-x" type="button" aria-label="Temizle">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -556,15 +776,19 @@
             <button id="modeGrouped" class="active" type="button">Özet</button>
             <button id="modeLog" type="button">Sıralı</button>
           </div>
-          <span id="weekCountPill" class="pill-muted">0 ürün</span>
+          <div class="week-pills">
+            <button id="balanceBtn" class="bal-pill" type="button" title="Artı / Eksi Bakiye Ekle">Bakiye ±</button>
+            <span id="weekCountPill" class="pill-muted">0 ürün</span>
+          </div>
         </div>
 
         <div id="weekList" class="scroll-list"></div>
 
         <div class="total-bar">
-          <div>
-            <div class="total-lbl">Haftalık Toplam</div>
+          <div id="totalSummaryTap" style="min-width:0;cursor:pointer">
+            <div id="weekTotalLbl" class="total-lbl">Haftalık Toplam</div>
             <div id="weekTotal" class="total-val">0 ₺</div>
+            <div id="weekSubMeta" class="total-sub" style="display:none"></div>
           </div>
           <div class="total-actions">
             <button id="waShareBtn" class="wa-btn" type="button" title="WhatsApp Özeti">
@@ -651,7 +875,7 @@
         </div>
 
         <div class="search-box" style="height:40px;flex-shrink:0">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input id="menuFilterInput" type="text" autocomplete="off" placeholder="Menüde filtrele..." />
         </div>
 
@@ -699,6 +923,7 @@
     onAuthStateChanged,
     signInWithEmailAndPassword,
     createUserWithEmailAndPassword,
+    sendPasswordResetEmail,
     GoogleAuthProvider,
     signInWithPopup,
     signOut
@@ -732,19 +957,35 @@
   };
 
   const COLORS = [
-    { id: 'amber', hex: '#f59e0b' },
-    { id: 'orange', hex: '#f97316' },
-    { id: 'rose', hex: '#f43f5e' },
-    { id: 'emerald', hex: '#10b981' },
-    { id: 'sky', hex: '#0ea5e9' },
-    { id: 'violet', hex: '#8b5cf6' },
-    { id: 'teal', hex: '#14b8a6' },
-    { id: 'slate', hex: '#64748b' }
+    { id: 'amber', hex: '#c78332' },
+    { id: 'orange', hex: '#cc6d3d' },
+    { id: 'rose', hex: '#bf4b45' },
+    { id: 'emerald', hex: '#317a61' },
+    { id: 'sky', hex: '#3b7ea6' },
+    { id: 'violet', hex: '#7c62b5' },
+    { id: 'teal', hex: '#2e877e' },
+    { id: 'slate', hex: '#766e64' }
   ];
+
+  const THEME_ICONS = {
+    auto: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>',
+    light: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+    dark: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>'
+  };
 
   const $ = (id) => document.getElementById(id);
   const uid = (p = 'id') => p + '_' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
-  const fmtTL = (n) => new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 }).format(Number(n) || 0) + ' ₺';
+  const round2 = (n) => {
+    const v = Math.round((Number(n) || 0) * 100) / 100;
+    return Object.is(v, -0) ? 0 : v;
+  };
+  const fmtTL = (n) => new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 }).format(round2(n)) + ' ₺';
+  const fmtSignedTL = (n) => {
+    const v = round2(n);
+    if (v > 0) return '+' + fmtTL(v);
+    if (v < 0) return '−' + fmtTL(Math.abs(v));
+    return '0 ₺';
+  };
   const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   function normText(str) {
@@ -767,17 +1008,64 @@
     toastTimer = setTimeout(() => el.classList.remove('show'), 2700);
   }
 
+  // ---------- Theme Engine (Auto / Light / Dark) ----------
+  const THEME_KEY = 'kantin_theme';
+  const themeOrder = ['auto', 'dark', 'light'];
+  const themeNames = { auto: 'Otomatik (Cihaz)', dark: 'Koyu Mod', light: 'Açık Mod' };
+  const mqDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function getThemePref() {
+    try { return localStorage.getItem(THEME_KEY) || 'auto'; } catch { return 'auto'; }
+  }
+
+  function applyTheme(pref = getThemePref(), showNotice = false) {
+    const safePref = themeOrder.includes(pref) ? pref : 'auto';
+    try { localStorage.setItem(THEME_KEY, safePref); } catch {}
+    const resolved = safePref === 'auto' ? (mqDark && mqDark.matches ? 'dark' : 'light') : safePref;
+    document.documentElement.setAttribute('data-theme', resolved);
+    document.documentElement.setAttribute('data-theme-pref', safePref);
+    const meta = $('metaThemeColor');
+    if (meta) meta.setAttribute('content', resolved === 'dark' ? '#161412' : '#25211d');
+
+    const icon = THEME_ICONS[safePref];
+    const title = 'Tema: ' + themeNames[safePref];
+    ['themeToggleBtn', 'gateThemeBtn'].forEach(id => {
+      const btn = $(id);
+      if (btn) { btn.innerHTML = icon; btn.title = title; }
+    });
+    if (showNotice) toast('Tema: ' + themeNames[safePref]);
+  }
+
+  function cycleTheme() {
+    const cur = getThemePref();
+    const next = themeOrder[(themeOrder.indexOf(cur) + 1) % themeOrder.length];
+    applyTheme(next, true);
+  }
+
+  if (mqDark) {
+    const onSysChange = () => { if (getThemePref() === 'auto') applyTheme('auto', false); };
+    if (mqDark.addEventListener) mqDark.addEventListener('change', onSysChange);
+    else if (mqDark.addListener) mqDark.addListener(onSysChange);
+  }
+  applyTheme(getThemePref(), false);
+  $('themeToggleBtn').addEventListener('click', cycleTheme);
+  $('gateThemeBtn').addEventListener('click', cycleTheme);
+
   // ---------- Config Guard ----------
   const isConfigured = FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey && !String(FIREBASE_CONFIG.apiKey).startsWith('BURAYA_');
   if (!isConfigured) {
+    $('splash').classList.add('hide');
+    $('authGate').classList.add('open');
     $('gateCard').innerHTML = `
       <div class="gate-logo">
-        <div class="gate-logo-ico">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-        </div>
-        <div>
-          <div class="gate-title">Firebase Kurulumu Gerekli</div>
-          <div class="gate-sub">Tek seferlik 3 dakikalık ayar</div>
+        <div class="gate-logo-left">
+          <div class="gate-logo-ico">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+          </div>
+          <div>
+            <div class="gate-title">Firebase Kurulumu Gerekli</div>
+            <div class="gate-sub">firebase-config.js kontrol edilmeli</div>
+          </div>
         </div>
       </div>
       <div class="info-box" style="font-size:12.5px;line-height:1.5">
@@ -789,9 +1077,11 @@
     throw new Error('Firebase config missing');
   }
 
-  // ---------- Firebase Init (with Offline Persistence) ----------
+  // ---------- Firebase Init (Offline Persistence) ----------
   const app = initializeApp(FIREBASE_CONFIG);
   const auth = getAuth(app);
+  auth.languageCode = 'tr';
+
   let db;
   try {
     db = initializeFirestore(app, {
@@ -809,7 +1099,7 @@
   let unsubMenu = null;
   let unsubUser = null;
   let unsubWeeks = null;
-  let pendingSync = false;
+  let pendingOps = 0; // Numeric counter prevents race condition on rapid taps
   let lastSyncTime = null;
   let legacyLocalData = null;
 
@@ -819,6 +1109,7 @@
     categories: DEFAULT_MENU.categories.map(c => ({ ...c })),
     products: DEFAULT_MENU.products.map(p => ({ ...p })),
     currentWeek: [],
+    balanceEntries: [],
     history: []
   };
 
@@ -847,7 +1138,7 @@
     } else if (mode === 'err') {
       btn.classList.add('err');
       txt.textContent = 'Hata';
-    } else if (pendingSync) {
+    } else if (pendingOps > 0) {
       btn.classList.add('offline');
       txt.textContent = 'Kaydediyor';
     } else {
@@ -858,7 +1149,7 @@
   window.addEventListener('online', () => { updateCloudIndicator('ok'); toast('İnternet geldi, bulut senkronize'); });
   window.addEventListener('offline', () => updateCloudIndicator('offline'));
 
-  // ---------- Legacy Local Data Detection (from old v1/v2 app) ----------
+  // ---------- Legacy Local Data Detection ----------
   function checkLegacyLocalData() {
     try {
       const raw = localStorage.getItem('kantin_cetele_state_v2');
@@ -874,19 +1165,20 @@
   // ---------- Firestore Operations ----------
   async function saveCurrentWeekCloud() {
     if (!currentUser) return;
-    pendingSync = true;
+    pendingOps++;
     updateCloudIndicator();
     try {
       await setDoc(doc(db, 'users', currentUser.uid), {
         email: currentUser.email || '',
         currentWeek: state.currentWeek,
+        balanceEntries: state.balanceEntries,
         updatedAt: Date.now()
       }, { merge: true });
       lastSyncTime = Date.now();
-      pendingSync = false;
+      pendingOps = Math.max(0, pendingOps - 1);
       updateCloudIndicator('ok');
     } catch (err) {
-      pendingSync = false;
+      pendingOps = Math.max(0, pendingOps - 1);
       updateCloudIndicator('err');
       toast('Bulut kayıt hatası: ' + (err.code || 'izin/bağlantı'));
     }
@@ -894,7 +1186,7 @@
 
   async function saveSharedMenuCloud(successMsg = 'Menü herkes için güncellendi ✓') {
     if (!isAdmin) return toast('Sadece Admin menüyü değiştirebilir');
-    pendingSync = true;
+    pendingOps++;
     updateCloudIndicator();
     try {
       const nextVer = (Number(state.menuVersion) || 0) + 1;
@@ -907,11 +1199,11 @@
       });
       state.menuVersion = nextVer;
       lastSyncTime = Date.now();
-      pendingSync = false;
+      pendingOps = Math.max(0, pendingOps - 1);
       updateCloudIndicator('ok');
       toast(successMsg);
     } catch (err) {
-      pendingSync = false;
+      pendingOps = Math.max(0, pendingOps - 1);
       updateCloudIndicator('err');
       toast('Menü yayınlanamadı: Firestore kurallarını kontrol et');
     }
@@ -922,7 +1214,6 @@
     try {
       const snap = await getDoc(doc(db, 'shared', 'menu'));
       if (snap.exists()) return;
-      // Try reading existing ./menu.json from GitHub repo first so user's latest edits carry over!
       let seedCats = DEFAULT_MENU.categories;
       let seedProds = DEFAULT_MENU.products;
       try {
@@ -952,7 +1243,6 @@
   function attachCloudListeners(user) {
     detachListeners();
 
-    // 1. Live Shared Menu listener (Admin changes push instantly to everyone)
     unsubMenu = onSnapshot(doc(db, 'shared', 'menu'), (snap) => {
       if (snap.exists()) {
         const d = snap.data();
@@ -971,13 +1261,14 @@
       console.error('Menu snapshot err:', err);
     });
 
-    // 2. Live User Active Week listener
     unsubUser = onSnapshot(doc(db, 'users', user.uid), (snap) => {
       if (snap.exists()) {
         const d = snap.data();
         state.currentWeek = Array.isArray(d.currentWeek) ? d.currentWeek : [];
+        state.balanceEntries = Array.isArray(d.balanceEntries) ? d.balanceEntries : [];
       } else {
         state.currentWeek = [];
+        state.balanceEntries = [];
       }
       lastSyncTime = Date.now();
       updateCloudIndicator('ok');
@@ -989,7 +1280,6 @@
       console.error('User snapshot err:', err);
     });
 
-    // 3. Live User Closed Weeks History listener
     const qWeeks = query(collection(db, 'users', user.uid, 'weeks'), orderBy('closedAt', 'desc'));
     unsubWeeks = onSnapshot(qWeeks, (qs) => {
       state.history = qs.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -1003,12 +1293,12 @@
 
   function refreshMigrateBanner() {
     const hasCloud = state.currentWeek.length > 0 || state.history.length > 0;
-    const show = Boolean(legacyLocalData && !hasCloud);
-    $('migrateBanner').classList.toggle('show', show);
+    $('migrateBanner').classList.toggle('show', Boolean(legacyLocalData && !hasCloud));
   }
 
   async function migrateLegacyToCloud() {
     if (!legacyLocalData || !currentUser) return;
+    $('migrateBtn').disabled = true;
     try {
       if (Array.isArray(legacyLocalData.currentWeek) && legacyLocalData.currentWeek.length) {
         state.currentWeek = legacyLocalData.currentWeek;
@@ -1031,31 +1321,46 @@
       toast('Eski kayıtlar buluta taşındı ✓');
     } catch {
       toast('Aktarım sırasında hata oluştu');
+    } finally {
+      $('migrateBtn').disabled = false;
     }
   }
 
-  // ---------- Auth Flow ----------
-  function showAuthError(msg) {
-    const el = $('authErr');
+  // ---------- Auth Flow + Password Reset ----------
+  function showAuthMsg(msg, type = 'err') {
+    const el = $('authMsg');
     el.textContent = msg;
-    el.classList.toggle('show', Boolean(msg));
+    el.className = 'auth-msg' + (msg ? (' show ' + type) : '');
   }
 
   function friendlyAuthError(code) {
     const map = {
       'auth/invalid-email': 'Geçerli bir e-posta adresi gir.',
+      'auth/missing-email': 'E-posta adresini gir.',
       'auth/missing-password': 'Şifreni gir.',
       'auth/weak-password': 'Şifre en az 6 karakter olmalı.',
       'auth/email-already-in-use': 'Bu e-posta zaten kayıtlı. Giriş Yap sekmesini kullan.',
       'auth/invalid-credential': 'E-posta veya şifre hatalı.',
-      'auth/user-not-found': 'Hesap bulunamadı. Hesap Aç sekmesinden kayıt ol.',
-      'auth/wrong-password': 'Şifre hatalı.',
+      'auth/user-not-found': 'Bu e-posta ile kayıtlı hesap bulunamadı.',
+      'auth/wrong-password': 'Şifre hatalı. Şifremi unuttum ile sıfırlayabilirsin.',
+      'auth/too-many-requests': 'Çok fazla deneme yapıldı. Birkaç dakika bekleyip tekrar dene.',
       'auth/popup-closed-by-user': 'Google giriş penceresi kapatıldı.',
       'auth/popup-blocked': 'Tarayıcı pencereyi engelledi. E-posta ile giriş yapabilirsin.',
       'auth/unauthorized-domain': 'Bu alan adı Firebase Authorized Domains listesinde değil.',
-      'auth/operation-not-allowed': 'Bu giriş yöntemi Firebase Authentication panelinde henüz açılmamış.'
+      'auth/operation-not-allowed': 'Bu giriş yöntemi Firebase Authentication panelinde açılmamış.',
+      'auth/network-request-failed': 'İnternet bağlantını kontrol et.'
     };
     return map[code] || ('Giriş hatası: ' + code);
+  }
+
+  function toggleResetView(showReset) {
+    $('authMainForm').style.display = showReset ? 'none' : 'flex';
+    $('resetForm').style.display = showReset ? 'flex' : 'none';
+    showAuthMsg('');
+    if (showReset) {
+      if ($('authEmail').value.trim()) $('resetEmail').value = $('authEmail').value.trim();
+      setTimeout(() => $('resetEmail').focus(), 40);
+    }
   }
 
   $('authModeSeg').addEventListener('click', (e) => {
@@ -1064,14 +1369,36 @@
     ui.authMode = btn.dataset.am;
     $('authModeSeg').querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
     $('authSubmitBtn').textContent = ui.authMode === 'login' ? 'Giriş Yap' : 'Hesap Oluştur';
-    showAuthError('');
+    $('forgotLinkBtn').style.display = ui.authMode === 'login' ? 'inline-block' : 'none';
+    showAuthMsg('');
   });
+
+  $('forgotLinkBtn').addEventListener('click', () => toggleResetView(true));
+  $('resetBackBtn').addEventListener('click', () => toggleResetView(false));
+
+  async function handlePasswordReset() {
+    const email = $('resetEmail').value.trim();
+    showAuthMsg('');
+    if (!email || !email.includes('@')) return showAuthMsg('Geçerli bir e-posta adresi gir.', 'err');
+    $('resetSendBtn').disabled = true;
+    try {
+      await sendPasswordResetEmail(auth, email);
+      showAuthMsg('Şifre sıfırlama bağlantısı gönderildi. Gelen kutunu ve Spam/Gereksiz klasörünü kontrol et.', 'ok');
+    } catch (err) {
+      showAuthMsg(friendlyAuthError(err.code), 'err');
+    } finally {
+      $('resetSendBtn').disabled = false;
+    }
+  }
+
+  $('resetSendBtn').addEventListener('click', handlePasswordReset);
+  $('resetEmail').addEventListener('keydown', (e) => { if (e.key === 'Enter') handlePasswordReset(); });
 
   async function handleEmailAuth() {
     const email = $('authEmail').value.trim();
     const pass = $('authPass').value;
-    showAuthError('');
-    if (!email || pass.length < 6) return showAuthError('Geçerli bir e-posta ve en az 6 karakterli şifre gir.');
+    showAuthMsg('');
+    if (!email || pass.length < 6) return showAuthMsg('Geçerli bir e-posta ve en az 6 karakterli şifre gir.', 'err');
     $('authSubmitBtn').disabled = true;
     try {
       if (ui.authMode === 'login') {
@@ -1080,7 +1407,7 @@
         await createUserWithEmailAndPassword(auth, email, pass);
       }
     } catch (err) {
-      showAuthError(friendlyAuthError(err.code));
+      showAuthMsg(friendlyAuthError(err.code), 'err');
     } finally {
       $('authSubmitBtn').disabled = false;
     }
@@ -1090,21 +1417,23 @@
   $('authPass').addEventListener('keydown', (e) => { if (e.key === 'Enter') handleEmailAuth(); });
 
   $('googleSignInBtn').addEventListener('click', async () => {
-    showAuthError('');
+    showAuthMsg('');
     try {
       const provider = new GoogleAuthProvider();
       await signInWithPopup(auth, provider);
     } catch (err) {
-      showAuthError(friendlyAuthError(err.code));
+      showAuthMsg(friendlyAuthError(err.code), 'err');
     }
   });
 
   onAuthStateChanged(auth, (user) => {
+    $('splash').classList.add('hide');
     currentUser = user;
     if (!user) {
       detachListeners();
       isAdmin = false;
       $('adminBadge').classList.remove('show');
+      toggleResetView(false);
       $('authGate').classList.add('open');
       return;
     }
@@ -1219,7 +1548,7 @@
     return { qty, items: scored.slice(0, 7).map(x => x.p) };
   }
 
-  // ---------- Week Operations ----------
+  // ---------- Week Operations (Price-accurate remove bug fixed) ----------
   async function addEntry(product, qty = 1) {
     const now = Date.now();
     for (let i = 0; i < qty; i++) {
@@ -1238,9 +1567,13 @@
     await saveCurrentWeekCloud();
   }
 
-  async function removeOneOfProduct(productId, name) {
+  async function removeOneOfProduct(productId, name, unitPrice) {
+    const targetPrice = Number(unitPrice);
     for (let i = state.currentWeek.length - 1; i >= 0; i--) {
-      if (state.currentWeek[i].productId === productId || state.currentWeek[i].name === name) {
+      const e = state.currentWeek[i];
+      const sameProd = e.productId === productId || e.name === name;
+      const samePrice = isNaN(targetPrice) || Number(e.unitPrice) === targetPrice;
+      if (sameProd && samePrice) {
         state.currentWeek.splice(i, 1);
         renderWeek();
         if (ui.includeActive) renderAnalytics();
@@ -1276,23 +1609,67 @@
     return [...map.values()].sort((a, b) => b.sum - a.sum || b.qty - a.qty);
   }
 
+  function getBalance() {
+    return round2((state.balanceEntries || []).reduce((s, b) => s + (Number(b.amount) || 0), 0));
+  }
+
   // ---------- Render: Panel 0 ----------
   function renderWeek() {
     const list = $('weekList');
     const items = state.currentWeek;
-    const total = items.reduce((s, e) => s + (Number(e.unitPrice) || 0), 0);
+    const itemsTotal = round2(items.reduce((s, e) => s + (Number(e.unitPrice) || 0), 0));
+    const bal = getBalance();
+    const netDue = round2(itemsTotal - bal);
 
-    $('weekTotal').textContent = fmtTL(total);
+    // Balance Pill
+    const bBtn = $('balanceBtn');
+    bBtn.classList.remove('pos', 'neg');
+    if (bal > 0) {
+      bBtn.classList.add('pos');
+      bBtn.textContent = `+${fmtTL(bal)} Alacak`;
+    } else if (bal < 0) {
+      bBtn.classList.add('neg');
+      bBtn.textContent = `−${fmtTL(Math.abs(bal))} Borç`;
+    } else {
+      bBtn.textContent = 'Bakiye ±';
+    }
+
+    // Bottom Total Bar
+    const lblEl = $('weekTotalLbl');
+    const valEl = $('weekTotal');
+    const subEl = $('weekSubMeta');
+    valEl.classList.remove('credit');
+
+    if (bal === 0) {
+      lblEl.textContent = 'Haftalık Toplam';
+      valEl.textContent = fmtTL(itemsTotal);
+      subEl.style.display = 'none';
+    } else if (netDue < 0) {
+      lblEl.textContent = 'Kalan Alacak';
+      valEl.textContent = '+' + fmtTL(Math.abs(netDue));
+      valEl.classList.add('credit');
+      subEl.textContent = `Ürünler ${fmtTL(itemsTotal)} • Bakiye ${fmtSignedTL(bal)}`;
+      subEl.style.display = 'block';
+    } else {
+      lblEl.textContent = 'Net Ödenecek';
+      valEl.textContent = fmtTL(netDue);
+      subEl.textContent = `Ürünler ${fmtTL(itemsTotal)} • Bakiye ${fmtSignedTL(bal)}${netDue === 0 ? ' (Denk)' : ''}`;
+      subEl.style.display = 'block';
+    }
+
     $('weekCountPill').textContent = `${items.length} ürün`;
-    $('closeWeekBtn').disabled = items.length === 0;
+    $('closeWeekBtn').disabled = items.length === 0 && bal === 0;
     $('modeGrouped').classList.toggle('active', ui.weekView === 'grouped');
     $('modeLog').classList.toggle('active', ui.weekView === 'log');
 
     if (!items.length) {
+      const balHint = bal !== 0
+        ? `<div class="empty-sub">Mevcut bakiye: <b>${fmtSignedTL(bal)}</b> (${bal > 0 ? 'alacak' : 'devreden borç'})</div>`
+        : `<div class="empty-sub">Yukarıdan ürün adını yazıp Enter ile ekle</div>`;
       list.innerHTML = `<div class="empty">
         <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 9h8M8 13h5"/></svg>
-        <div style="font-weight:700;color:#334155">Bu hafta henüz kayıt yok</div>
-        <div style="font-size:12px">Yukarıdan ürün adını yazıp Enter ile ekle</div>
+        <div class="empty-title">Bu hafta henüz ürün yok</div>
+        ${balHint}
       </div>`;
       return;
     }
@@ -1307,9 +1684,9 @@
             <div class="item-meta"><span>${fmtTL(g.unitPrice)}</span></div>
           </div>
           <div class="stepper">
-            <button type="button" data-dec="${esc(g.productId)}" data-name="${esc(g.name)}">−</button>
+            <button type="button" data-dec="${esc(g.productId)}" data-name="${esc(g.name)}" data-price="${g.unitPrice}">−</button>
             <span>${g.qty}</span>
-            <button type="button" data-inc="${esc(g.productId)}">+</button>
+            <button type="button" data-inc="${esc(g.productId)}" data-price="${g.unitPrice}">+</button>
           </div>
           <div class="item-total">${fmtTL(g.sum)}</div>
         </div>`).join('');
@@ -1349,9 +1726,7 @@
     $('kpiAvg').textContent = fmtTL(weekDivisor ? Math.round(totalSpent / weekDivisor) : 0);
     $('kpiQty').textContent = String(allEntries.length);
     $('weeksCountLbl').textContent = `${weeks.length} hafta`;
-    $('includeActiveBtn').style.background = ui.includeActive ? '#0f172a' : '';
-    $('includeActiveBtn').style.color = ui.includeActive ? '#fff' : '';
-    $('includeActiveBtn').style.borderColor = ui.includeActive ? '#0f172a' : '';
+    $('includeActiveBtn').classList.toggle('on', ui.includeActive);
 
     // Top 6
     const prodAgg = new Map();
@@ -1365,7 +1740,7 @@
       .slice(0, 6);
 
     if (!topArr.length) {
-      $('top6Body').innerHTML = `<div class="empty"><div style="font-size:12.5px">Hafta kapattıkça en çok aldığın 6 ürün burada listelenir</div></div>`;
+      $('top6Body').innerHTML = `<div class="empty"><div class="empty-sub">Hafta kapattıkça en çok aldığın 6 ürün burada listelenir</div></div>`;
     } else {
       const maxV = Math.max(...topArr.map(x => ui.topMetric === 'qty' ? x.qty : x.sum), 1);
       $('top6Body').innerHTML = topArr.map((item, idx) => {
@@ -1375,7 +1750,7 @@
         const valStr = ui.topMetric === 'qty' ? `${item.qty} adet • ${fmtTL(item.sum)}` : `${fmtTL(item.sum)} • ${item.qty}x`;
         return `<div class="bar-row">
           <div class="bar-top">
-            <span style="font-weight:800;color:#94a3b8;width:16px">${idx + 1}.</span>
+            <span class="bar-rank">${idx + 1}.</span>
             <span class="cat-ico c-${esc(cat.color)}" style="width:24px;height:24px;border-radius:7px">${(ICONS[cat.icon] || ICONS.box).svg}</span>
             <span class="bar-name">${esc(item.name)}</span>
             <span class="bar-val">${valStr}</span>
@@ -1387,16 +1762,16 @@
 
     // Weeks
     if (!weeks.length) {
-      $('weeksBody').innerHTML = `<div class="empty"><div style="font-size:12.5px">Ödediğin haftalar bulutta güvenle birikir</div></div>`;
+      $('weeksBody').innerHTML = `<div class="empty"><div class="empty-sub">Ödediğin haftalar bulutta güvenle birikir</div></div>`;
     } else {
       $('weeksBody').innerHTML = weeks.map(w => {
         const dStr = new Date(w.closedAt).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' });
         return `<button class="week-row" type="button" data-open-week="${esc(w.id)}">
           <div>
             <div style="font-weight:700;font-size:13.5px">${esc(w.label)}</div>
-            <div style="font-size:11.5px;color:#64748b">${(w.items || []).length} ürün • Ödendi: ${dStr}</div>
+            <div class="week-sub">${(w.items || []).length} ürün • Ödendi: ${dStr}</div>
           </div>
-          <div style="font-weight:800;font-size:14.5px;color:#059669">${fmtTL(w.total)}</div>
+          <div class="week-amt">${fmtTL(w.total)}</div>
         </button>`;
       }).join('');
     }
@@ -1411,7 +1786,7 @@
     }
     const catArr = [...catAgg.values()].sort((a, b) => b.sum - a.sum);
     if (!catArr.length) {
-      $('catsBody').innerHTML = `<div class="empty"><div style="font-size:12.5px">Kategori harcama dağılımı burada görünür</div></div>`;
+      $('catsBody').innerHTML = `<div class="empty"><div class="empty-sub">Kategori harcama dağılımı burada görünür</div></div>`;
     } else {
       $('catsBody').innerHTML = catArr.map(x => {
         const pct = totalSpent ? Math.round((x.sum / totalSpent) * 100) : 0;
@@ -1445,7 +1820,7 @@
     const activeCatObj = (isAdmin && ui.menuCat !== 'all') ? state.categories.find(c => c.id === ui.menuCat) : null;
     let html = '';
     if (activeCatObj) {
-      html += `<div class="item-card" style="background:#f8fafc;border-style:dashed">
+      html += `<div class="item-card dashed">
         ${catIconHtml(activeCatObj)}
         <div class="item-info">
           <div class="item-title">${esc(activeCatObj.name)}</div>
@@ -1456,7 +1831,7 @@
     }
 
     if (!prods.length) {
-      html += `<div class="empty"><div style="font-size:12.5px">Bu filtrede ürün yok</div></div>`;
+      html += `<div class="empty"><div class="empty-sub">Bu filtrede ürün yok</div></div>`;
     } else {
       html += prods.map(p => {
         const cat = getCat(p.categoryId);
@@ -1466,7 +1841,7 @@
             <div class="item-title">${esc(p.name)}</div>
             <div class="item-meta"><span>${esc(cat.name)}</span></div>
           </div>
-          <div class="item-total" style="color:#059669">${fmtTL(p.price)}</div>
+          <div class="item-total price-accent">${fmtTL(p.price)}</div>
           ${isAdmin ? `<button class="del-btn" type="button" data-edit-prod="${esc(p.id)}" title="Düzenle">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
           </button>` : ''}
@@ -1496,7 +1871,7 @@
     ui.suggestIdx = 0;
 
     if (!items.length) {
-      box.innerHTML = `<div style="padding:12px;font-size:12.5px;color:#64748b;display:flex;justify-content:space-between;align-items:center">
+      box.innerHTML = `<div style="padding:12px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;align-items:center">
         <span>Eşleşen ürün bulunamadı</span>
         ${isAdmin ? '<button id="quickAddMissing" class="t-btn primary" type="button">+ Yeni Ekle</button>' : ''}
       </div>`;
@@ -1550,7 +1925,7 @@
 
     openSheet(`
       <div class="sheet-head">
-        <span class="sheet-title">${existing ? 'Ürünü Düzenle (Herkeste Güncellenir)' : 'Yeni Ürün Yayınla'}</span>
+        <span class="sheet-title">${existing ? 'Ürünü Düzenle' : 'Yeni Ürün Yayınla'}</span>
         <button type="button" id="mClose" class="del-btn">✕</button>
       </div>
       <div class="field"><label>Ürün Adı</label><input id="pName" type="text" value="${esc(existing ? existing.name : prefillName)}" placeholder="Örn: Su 0.5L, Çubuk Kraker" /></div>
@@ -1558,7 +1933,7 @@
       <div class="field"><label>Kategori</label><select id="pCat">${catOpts}</select></div>
       <div class="btn-row">
         ${existing ? '<button id="pDel" class="btn btn-danger" type="button" style="flex:.55">Sil</button>' : ''}
-        <button id="pSave" class="btn btn-emerald" type="button">Kaydet & Yayınla</button>
+        <button id="pSave" class="btn btn-accent" type="button">Kaydet & Yayınla</button>
       </div>
     `);
     $('mClose').onclick = closeSheet;
@@ -1603,7 +1978,7 @@
       </div></div>
       <div class="btn-row">
         ${existing && state.categories.length > 1 ? '<button id="cDel" class="btn btn-danger" type="button" style="flex:.55">Sil</button>' : ''}
-        <button id="cSave" class="btn btn-emerald" type="button">Kaydet & Yayınla</button>
+        <button id="cSave" class="btn btn-accent" type="button">Kaydet & Yayınla</button>
       </div>
     `);
     $('mClose').onclick = closeSheet;
@@ -1644,7 +2019,7 @@
       <div class="sheet-head"><span class="sheet-title">Toplu Not Yapıştır</span><button type="button" id="mClose" class="del-btn">✕</button></div>
       <div class="field"><label>Her satıra bir ürün yaz (örn: 2 cay, kasarli tost)</label><textarea id="bulkTxt" rows="5" placeholder="2 buyuk cay&#10;kasarli tost&#10;patso"></textarea></div>
       <div id="bulkPreview" class="info-box" style="display:none;max-height:160px;overflow-y:auto"></div>
-      <div class="btn-row"><button id="bulkAdd" class="btn btn-emerald" type="button">Eşleşenleri Ekle</button></div>
+      <div class="btn-row"><button id="bulkAdd" class="btn btn-accent" type="button">Eşleşenleri Ekle</button></div>
     `);
     $('mClose').onclick = closeSheet;
     let parsedMatches = [];
@@ -1658,7 +2033,7 @@
           parsedMatches.push({ prod: items[0], qty });
           return `<div class="info-line"><span>✓ ${qty}× ${esc(items[0].name)}</span><b>${fmtTL(items[0].price * qty)}</b></div>`;
         }
-        return `<div class="info-line" style="color:#ef4444"><span>✕ ${esc(line)}</span><span>Bulunamadı</span></div>`;
+        return `<div class="info-line" style="color:var(--danger)"><span>✕ ${esc(line)}</span><span>Bulunamadı</span></div>`;
       }).join('');
       $('bulkPreview').style.display = 'flex';
     };
@@ -1675,44 +2050,204 @@
       }
       closeSheet();
       renderWeek();
-      await saveCurrentWeekCloud();
+      if (ui.includeActive) renderAnalytics();
       toast(`${c} ürün buluta eklendi`);
+      await saveCurrentWeekCloud();
     };
   }
 
+  function openBalanceModal() {
+    let sign = 1; // +1 Artı (Alacak), -1 Eksi (Borç)
+    const renderModal = () => {
+      const bal = getBalance();
+      const entries = [...(state.balanceEntries || [])].sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      const balLabel = bal > 0 ? `${fmtSignedTL(bal)} (Alacak)` : bal < 0 ? `${fmtSignedTL(bal)} (Borç)` : '0 ₺';
+      const balCls = bal > 0 ? 'pos' : bal < 0 ? 'neg' : '';
+
+      openSheet(`
+        <div class="sheet-head">
+          <span class="sheet-title">Bakiye (+ / −)</span>
+          <button type="button" id="mClose" class="del-btn">✕</button>
+        </div>
+        <div class="info-box">
+          <div class="info-line">
+            <span>Mevcut Bakiye</span>
+            <b class="bal-amt ${balCls}" style="font-size:15px">${balLabel}</b>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted);line-height:1.4">
+            <b>+ Artı</b> (para üstü / peşin ödeme) borçtan düşer, <b>− Eksi</b> (devreden borç) borca eklenir.
+          </div>
+        </div>
+        <div class="seg" style="width:100%" id="balSignSeg">
+          <button data-s="1" class="${sign === 1 ? 'active' : ''}" style="flex:1" type="button">+ Artı (Alacak)</button>
+          <button data-s="-1" class="${sign === -1 ? 'active' : ''}" style="flex:1" type="button">− Eksi (Borç)</button>
+        </div>
+        <div class="field">
+          <label>Tutar (₺)</label>
+          <input id="balAmt" type="number" inputmode="decimal" step="0.5" min="0.5" placeholder="Örn: 50" />
+        </div>
+        <div class="field">
+          <label>Açıklama (isteğe bağlı)</label>
+          <input id="balNote" type="text" maxlength="50" placeholder="${sign === 1 ? 'Örn: Para üstü, peşin ödeme' : 'Örn: Geçen haftadan kalan'}" />
+        </div>
+        <div class="btn-row">
+          ${entries.length ? '<button id="balClearBtn" class="btn btn-danger" type="button" style="flex:.52">Sıfırla</button>' : ''}
+          <button id="balAddBtn" class="btn btn-accent" type="button">${sign === 1 ? '+ Alacak Ekle' : '− Borç Ekle'}</button>
+        </div>
+        ${entries.length ? `
+          <div class="field" style="margin-top:2px">
+            <label>Bakiye Hareketleri</label>
+            <div id="balEntriesList" style="display:flex;flex-direction:column;gap:6px;max-height:165px;overflow-y:auto">
+              ${entries.map(e => {
+                const dt = new Date(e.ts || Date.now()).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+                const isPos = Number(e.amount) >= 0;
+                return `<div class="bal-entry">
+                  <div style="min-width:0;flex:1">
+                    <div style="font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(e.note || (isPos ? 'Artı bakiye' : 'Eksi bakiye'))}</div>
+                    <div style="font-size:11px;color:var(--muted)">${esc(dt)}</div>
+                  </div>
+                  <span class="bal-amt ${isPos ? 'pos' : 'neg'}">${fmtSignedTL(e.amount)}</span>
+                  <button class="del-btn" type="button" data-del-bal="${esc(e.id)}" aria-label="Sil">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                  </button>
+                </div>`;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
+      `);
+
+      $('mClose').onclick = closeSheet;
+      $('balSignSeg').onclick = (e) => {
+        const b = e.target.closest('[data-s]');
+        if (!b) return;
+        sign = Number(b.dataset.s);
+        const keepAmt = $('balAmt').value;
+        const keepNote = $('balNote').value;
+        renderModal();
+        $('balAmt').value = keepAmt;
+        $('balNote').value = keepNote;
+      };
+
+      const submitBal = async () => {
+        const raw = parseFloat(String($('balAmt').value).replace(',', '.'));
+        if (isNaN(raw) || raw <= 0) return toast('Geçerli bir tutar gir');
+        const amount = round2(raw * sign);
+        const note = $('balNote').value.trim() || (sign > 0 ? 'Artı bakiye' : 'Eksi bakiye');
+        state.balanceEntries.push({ id: uid('b'), amount, note, ts: Date.now() });
+        renderWeek();
+        renderModal();
+        toast(`Bakiye güncellendi (${fmtSignedTL(amount)})`);
+        await saveCurrentWeekCloud();
+      };
+
+      $('balAddBtn').onclick = submitBal;
+      $('balAmt').addEventListener('keydown', (e) => { if (e.key === 'Enter') submitBal(); });
+
+      if ($('balClearBtn')) {
+        $('balClearBtn').onclick = async () => {
+          state.balanceEntries = [];
+          renderWeek();
+          renderModal();
+          toast('Bakiye sıfırlandı');
+          await saveCurrentWeekCloud();
+        };
+      }
+      if ($('balEntriesList')) {
+        $('balEntriesList').onclick = async (e) => {
+          const del = e.target.closest('[data-del-bal]');
+          if (!del) return;
+          state.balanceEntries = state.balanceEntries.filter(x => x.id !== del.dataset.delBal);
+          renderWeek();
+          renderModal();
+          await saveCurrentWeekCloud();
+        };
+      }
+      setTimeout(() => { if ($('balAmt')) $('balAmt').focus(); }, 50);
+    };
+    renderModal();
+  }
+
   function openCloseWeekModal() {
-    const total = state.currentWeek.reduce((s, e) => s + e.unitPrice, 0);
+    const itemsTotal = round2(state.currentWeek.reduce((s, e) => s + (Number(e.unitPrice) || 0), 0));
+    const bal = getBalance();
+    const netDue = round2(itemsTotal - bal);
+    const suggestedPaid = Math.max(0, netDue);
     const defLabel = buildWeekLabel();
+
     openSheet(`
       <div class="sheet-head"><span class="sheet-title">Haftayı Öde & Kapat</span><button type="button" id="mClose" class="del-btn">✕</button></div>
       <div class="info-box">
-        <div class="info-line"><span>Toplam Ürün</span><b>${state.currentWeek.length} adet</b></div>
-        <div class="info-line"><span>Ödenecek Tutar</span><b style="color:#059669;font-size:16px">${fmtTL(total)}</b></div>
+        <div class="info-line"><span>Haftalık Ürünler (${state.currentWeek.length} adet)</span><b>${fmtTL(itemsTotal)}</b></div>
+        ${bal !== 0 ? `<div class="info-line"><span>Mevcut Bakiye</span><b class="bal-amt ${bal > 0 ? 'pos' : 'neg'}">${fmtSignedTL(bal)}</b></div>` : ''}
+        <div class="info-line info-sep">
+          <span>${netDue < 0 ? 'Kalan Alacak' : 'Net Ödenecek'}</span>
+          <b class="price-accent" style="font-size:16px">${netDue < 0 ? ('+' + fmtTL(Math.abs(netDue))) : fmtTL(netDue)}</b>
+        </div>
       </div>
+      <div class="field">
+        <label>Ödenen Tutar (₺) — eksik veya fazla verirsen yeni haftaya devreder</label>
+        <input id="wkPaid" type="number" inputmode="decimal" step="0.5" min="0" value="${suggestedPaid}" />
+      </div>
+      <div id="wkCarryPreview" class="carry-box"></div>
       <div class="field"><label>Hafta Etiketi</label><input id="wkLabel" type="text" value="${esc(defLabel)}" /></div>
       <div class="btn-row">
         <button id="wkCancel" class="btn btn-soft" type="button">Vazgeç</button>
-        <button id="wkConfirm" class="btn btn-emerald" type="button">Ödedim, Arşivle</button>
+        <button id="wkConfirm" class="btn btn-accent" type="button">Ödedim, Arşivle</button>
       </div>
     `);
+
+    const updateCarry = () => {
+      const paid = Math.max(0, round2(parseFloat(String($('wkPaid').value).replace(',', '.')) || 0));
+      const nextBal = round2(bal + paid - itemsTotal);
+      const box = $('wkCarryPreview');
+      box.classList.remove('pos', 'neg');
+      if (nextBal > 0) {
+        box.classList.add('pos');
+        box.textContent = `Yeni haftaya devir: +${fmtTL(nextBal)} (Artı bakiye / alacak)`;
+      } else if (nextBal < 0) {
+        box.classList.add('neg');
+        box.textContent = `Yeni haftaya devir: −${fmtTL(Math.abs(nextBal))} (Eksi bakiye / kalan borç)`;
+      } else {
+        box.textContent = 'Yeni haftaya devir: 0 ₺ (Hesap tamamen kapanır)';
+      }
+      return { paid, nextBal };
+    };
+
+    updateCarry();
+    $('wkPaid').addEventListener('input', updateCarry);
     $('mClose').onclick = closeSheet;
     $('wkCancel').onclick = closeSheet;
     $('wkConfirm').onclick = async () => {
       if (!currentUser) return;
+      const btn = $('wkConfirm');
+      btn.disabled = true;
+      const { paid, nextBal } = updateCarry();
       const label = $('wkLabel').value.trim() || defLabel;
       const wid = uid('w');
       const itemsCopy = state.currentWeek.map(e => ({ ...e }));
+      const balEntriesCopy = (state.balanceEntries || []).map(b => ({ ...b }));
       closeSheet();
       try {
         await setDoc(doc(db, 'users', currentUser.uid, 'weeks', wid), {
           label,
           closedAt: Date.now(),
-          total,
+          total: itemsTotal,
+          balanceApplied: bal,
+          paidAmount: paid,
+          carryOver: nextBal,
+          balanceEntries: balEntriesCopy,
           items: itemsCopy
         });
         state.currentWeek = [];
+        state.balanceEntries = nextBal !== 0
+          ? [{ id: uid('b'), amount: nextBal, note: `${label} devir`, ts: Date.now() }]
+          : [];
+        renderWeek();
         await saveCurrentWeekCloud();
-        toast('Hafta buluta arşivlendi ✓');
+        toast(nextBal !== 0
+          ? `Hafta kapandı • ${fmtSignedTL(nextBal)} devretti ✓`
+          : 'Hafta buluta arşivlendi ✓');
       } catch {
         toast('Hafta kapatılırken hata oluştu');
       }
@@ -1723,13 +2258,19 @@
     const w = state.history.find(x => x.id === weekId);
     if (!w) return;
     const grouped = groupItems(w.items || []);
+    const hasBalMeta = (Number(w.balanceApplied) || 0) !== 0 || w.paidAmount !== undefined || (Number(w.carryOver) || 0) !== 0;
     openSheet(`
       <div class="sheet-head"><span class="sheet-title">${esc(w.label)}</span><button type="button" id="mClose" class="del-btn">✕</button></div>
       <div class="info-box" style="max-height:260px;overflow-y:auto">
-        ${grouped.map(g => `<div class="info-line"><span>${g.qty}× ${esc(g.name)}</span><b>${fmtTL(g.sum)}</b></div>`).join('')}
-        <div class="info-line" style="border-top:1px solid #e2e8f0;padding-top:6px;margin-top:4px">
-          <b>Toplam</b><b style="color:#059669">${fmtTL(w.total)}</b>
+        ${grouped.length ? grouped.map(g => `<div class="info-line"><span>${g.qty}× ${esc(g.name)}</span><b>${fmtTL(g.sum)}</b></div>`).join('') : '<div style="color:var(--muted)">Ürün kaydı yok (bakiye kapaması)</div>'}
+        <div class="info-line info-sep">
+          <b>Ürünler Toplamı</b><b class="price-accent">${fmtTL(w.total)}</b>
         </div>
+        ${hasBalMeta ? `
+          ${(Number(w.balanceApplied) || 0) !== 0 ? `<div class="info-line"><span>Uygulanan Bakiye</span><b class="bal-amt ${w.balanceApplied > 0 ? 'pos' : 'neg'}">${fmtSignedTL(w.balanceApplied)}</b></div>` : ''}
+          ${w.paidAmount !== undefined ? `<div class="info-line"><span>Ödenen Tutar</span><b>${fmtTL(w.paidAmount)}</b></div>` : ''}
+          ${(Number(w.carryOver) || 0) !== 0 ? `<div class="info-line"><span>Sonraki Haftaya Devir</span><b class="bal-amt ${w.carryOver > 0 ? 'pos' : 'neg'}">${fmtSignedTL(w.carryOver)}</b></div>` : ''}
+        ` : ''}
       </div>
       <div class="btn-row">
         <button id="wDel" class="btn btn-danger" type="button">Kaydı Sil</button>
@@ -1752,28 +2293,60 @@
 
   function openAccountModal() {
     const syncStr = lastSyncTime ? new Date(lastSyncTime).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '—';
+    const pref = getThemePref();
+    const isPasswordProvider = (currentUser?.providerData || []).some(p => p.providerId === 'password');
+
     openSheet(`
-      <div class="sheet-head"><span class="sheet-title">Bulut Hesap & Yedek</span><button type="button" id="mClose" class="del-btn">✕</button></div>
+      <div class="sheet-head"><span class="sheet-title">Bulut Hesap & Ayarlar</span><button type="button" id="mClose" class="del-btn">✕</button></div>
       <div class="info-box">
-        <div class="info-line"><span>Hesap</span><b>${esc(currentUser?.email || '')}</b></div>
+        <div class="info-line"><span>Hesap</span><b style="overflow:hidden;text-overflow:ellipsis">${esc(currentUser?.email || '')}</b></div>
         <div class="info-line"><span>Yetki</span><b>${isAdmin ? 'Admin (Menü Yöneticisi)' : 'Standart Kullanıcı'}</b></div>
-        <div class="info-line"><span>Bulut Durumu</span><b>${navigator.onLine ? 'Bağlı • Otomatik Yedekli ✓' : 'Çevrimdışı (Sırada)'}</b></div>
+        <div class="info-line"><span>Bulut</span><b>${navigator.onLine ? 'Bağlı • Otomatik ✓' : 'Çevrimdışı (Sırada)'}</b></div>
         <div class="info-line"><span>Son Senkron</span><b>${syncStr}</b></div>
-        <div class="info-line"><span>Ortak Menü Sürümü</span><b>v${state.menuVersion}</b></div>
+        <div class="info-line"><span>Menü Sürümü</span><b>v${state.menuVersion}</b></div>
+      </div>
+      <div class="field">
+        <label>Görünüm (Tema)</label>
+        <div class="seg" style="width:100%" id="modalThemeSeg">
+          <button data-th="auto" class="${pref === 'auto' ? 'active' : ''}" style="flex:1" type="button">Otomatik</button>
+          <button data-th="light" class="${pref === 'light' ? 'active' : ''}" style="flex:1" type="button">Açık</button>
+          <button data-th="dark" class="${pref === 'dark' ? 'active' : ''}" style="flex:1" type="button">Koyu</button>
+        </div>
       </div>
       <div class="btn-row">
-        <button id="btnBackupDown" class="btn btn-primary" type="button">JSON Yedek İndir</button>
+        <button id="btnBackupDown" class="btn btn-primary" type="button">JSON Yedek</button>
         <button id="btnBackupUp" class="btn btn-soft" type="button">Yedek Yükle</button>
       </div>
+      ${isPasswordProvider ? '<button id="btnSendResetInApp" class="btn btn-soft" type="button">Şifre Değiştirme Bağlantısı Gönder</button>' : ''}
       <button id="btnLogout" class="btn btn-danger" type="button">Hesaptan Çıkış Yap</button>
     `);
     $('mClose').onclick = closeSheet;
+    $('modalThemeSeg').onclick = (e) => {
+      const btn = e.target.closest('[data-th]');
+      if (!btn) return;
+      applyTheme(btn.dataset.th, false);
+      $('modalThemeSeg').querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+    };
     $('btnBackupDown').onclick = () => {
       const d = new Date().toISOString().slice(0, 10);
       downloadBlob(JSON.stringify(state, null, 2), `Kantin_Yedek_${d}.json`, 'application/json');
       toast('JSON yedek indirildi');
     };
     $('btnBackupUp').onclick = () => $('jsonBackupInput').click();
+    if ($('btnSendResetInApp')) {
+      $('btnSendResetInApp').onclick = async () => {
+        if (!currentUser?.email) return;
+        $('btnSendResetInApp').disabled = true;
+        try {
+          await sendPasswordResetEmail(auth, currentUser.email);
+          toast('Şifre bağlantısı e-postana gönderildi ✓');
+        } catch (err) {
+          toast(friendlyAuthError(err.code));
+        } finally {
+          $('btnSendResetInApp').disabled = false;
+        }
+      };
+    }
     $('btnLogout').onclick = async () => {
       closeSheet();
       await signOut(auth);
@@ -1783,14 +2356,23 @@
 
   // ---------- WhatsApp & Excel ----------
   async function shareWhatsApp() {
-    if (!state.currentWeek.length) return toast('Paylaşılacak ürün yok');
+    const bal = getBalance();
+    if (!state.currentWeek.length && bal === 0) return toast('Paylaşılacak kayıt yok');
     const grouped = groupItems(state.currentWeek);
-    const total = state.currentWeek.reduce((s, e) => s + e.unitPrice, 0);
-    const text = [
+    const itemsTotal = round2(state.currentWeek.reduce((s, e) => s + (Number(e.unitPrice) || 0), 0));
+    const netDue = round2(itemsTotal - bal);
+    const lines = [
       `🧾 *Kantin Çetele (${buildWeekLabel()})*`,
-      ...grouped.map(g => `• ${g.qty}× ${g.name} — ${fmtTL(g.sum)}`),
-      `*Toplam: ${fmtTL(total)}*`
-    ].join('\n');
+      ...grouped.map(g => `• ${g.qty}× ${g.name} — ${fmtTL(g.sum)}`)
+    ];
+    if (bal !== 0) {
+      lines.push(`• Ürünler Toplamı: ${fmtTL(itemsTotal)}`);
+      lines.push(`• Bakiye: ${fmtSignedTL(bal)} (${bal > 0 ? 'Alacak' : 'Borç'})`);
+      lines.push(netDue < 0 ? `*Kalan Alacak: +${fmtTL(Math.abs(netDue))}*` : `*Net Ödenecek: ${fmtTL(netDue)}*`);
+    } else {
+      lines.push(`*Toplam: ${fmtTL(itemsTotal)}*`);
+    }
+    const text = lines.join('\n');
     try { if (navigator.share) { await navigator.share({ title: 'Kantin Çetele', text }); return; } } catch {}
     try { await navigator.clipboard.writeText(text); toast('Özet panoya kopyalandı'); }
     catch { window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank'); }
@@ -1817,9 +2399,21 @@
     XLSX.utils.book_append_sheet(wb, wsMenu, 'Fiyat Listesi');
 
     const weekRows = groupItems(state.currentWeek).map(g => ({ 'Ürün': g.name, 'Adet': g.qty, 'Birim Fiyat': g.unitPrice, 'Toplam (TL)': g.sum }));
+    const curBal = getBalance();
+    if (curBal !== 0) {
+      weekRows.push({ 'Ürün': curBal > 0 ? 'Artı Bakiye (Alacak)' : 'Eksi Bakiye (Borç)', 'Adet': 1, 'Birim Fiyat': -curBal, 'Toplam (TL)': -curBal });
+    }
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(weekRows.length ? weekRows : [{ 'Bilgi': 'Aktif haftada kayıt yok' }]), 'Aktif Hafta');
 
-    const histRows = state.history.map(w => ({ 'Hafta': w.label, 'Ödeme Tarihi': new Date(w.closedAt).toLocaleDateString('tr-TR'), 'Ürün Adedi': (w.items || []).length, 'Toplam (TL)': w.total }));
+    const histRows = state.history.map(w => ({
+      'Hafta': w.label,
+      'Ödeme Tarihi': new Date(w.closedAt).toLocaleDateString('tr-TR'),
+      'Ürün Adedi': (w.items || []).length,
+      'Ürün Toplamı (TL)': w.total,
+      'Uygulanan Bakiye': Number(w.balanceApplied) || 0,
+      'Ödenen (TL)': w.paidAmount !== undefined ? w.paidAmount : w.total,
+      'Devir Bakiye': Number(w.carryOver) || 0
+    }));
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(histRows.length ? histRows : [{ 'Bilgi': 'Kapalı hafta yok' }]), 'Haftalık Geçmiş');
 
     const buf = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
@@ -1942,6 +2536,8 @@
   // ---------- Event Wiring ----------
   document.querySelectorAll('.nav button').forEach(b => b.addEventListener('click', () => setTab(Number(b.dataset.tab))));
   $('cloudBtn').addEventListener('click', openAccountModal);
+  $('balanceBtn').addEventListener('click', openBalanceModal);
+  $('totalSummaryTap').addEventListener('click', openBalanceModal);
   $('migrateBtn').addEventListener('click', migrateLegacyToCloud);
   $('bulkBtn').addEventListener('click', openBulkModal);
   $('waShareBtn').addEventListener('click', shareWhatsApp);
@@ -1974,7 +2570,7 @@
       return;
     }
     const dec = e.target.closest('[data-dec]');
-    if (dec) return removeOneOfProduct(dec.dataset.dec, dec.dataset.name);
+    if (dec) return removeOneOfProduct(dec.dataset.dec, dec.dataset.name, dec.dataset.price);
     const del = e.target.closest('[data-del-entry]');
     if (del) return removeEntryById(del.dataset.delEntry);
   });
@@ -2022,8 +2618,9 @@
     if (!f || !currentUser) return;
     try {
       const parsed = JSON.parse(await f.text());
-      if (Array.isArray(parsed.currentWeek)) {
-        state.currentWeek = parsed.currentWeek;
+      if (Array.isArray(parsed.currentWeek) || Array.isArray(parsed.balanceEntries)) {
+        if (Array.isArray(parsed.currentWeek)) state.currentWeek = parsed.currentWeek;
+        if (Array.isArray(parsed.balanceEntries)) state.balanceEntries = parsed.balanceEntries;
         await saveCurrentWeekCloud();
       }
       if (Array.isArray(parsed.history)) {
