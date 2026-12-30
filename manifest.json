@@ -1,7 +1,7 @@
 {
   "name": "Kantin Çetele",
   "short_name": "Kantin",
-  "description": "Haftalık kantin takip, akıllı ürün arama ve 3 aylık harcama analizi",
+  "description": "Bulut senkronizasyonlu haftalık kantin borç takibi ve analiz",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
